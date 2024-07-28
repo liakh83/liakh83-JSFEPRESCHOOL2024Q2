@@ -72,6 +72,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   margin: var(--margin-center);
+  transition: 0.3s;
 }
 
 /* logo */
@@ -125,6 +126,11 @@ a {
   font-size: 15px;
   line-height: 160%;
   color: var(--color-dark-s);
+  transition: 0.3s;
+}
+
+.header-hover:hover {
+  color: var(--color-light-s);
 }
 
 .nav-link-first {
@@ -138,6 +144,10 @@ a {
 }
 
 /* block not only */
+
+.button-hover:hover {
+  background: var(--color-primary-light);
+}
 
 .container-not-only {
   display: flex;
@@ -281,11 +291,18 @@ a {
   height: 90px;
 }
 
+.arrow-hover:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-light); 
+}
+
 .button-arrow {
   width: 52px;
   height: 52px;
   border-radius: 100px;
   border: 2px solid var(--color-primary);
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .card {
@@ -298,6 +315,18 @@ a {
   border-radius: 9px;
   padding-bottom: 29px;
   background-color: var(--color-light-s);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  background: var(--color-light-xl);
+  box-shadow: 0 2px 35px 14px rgba(13, 13, 13, 0.4);
+}
+
+.card-hover:hover .button-hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-light);
 }
 
 .button-card {
@@ -318,6 +347,7 @@ a {
   background-color: var(--color-primary);
   border-radius: 100px;
   padding: 15px 45px;
+  transition: 0.3s;
 }
 
 .container-card {
@@ -489,6 +519,7 @@ a {
   align-items: center;
   color: var(--color-primary);
   column-gap: 20px;
+  transition: 0.3s;
 }
 
 .text-1 {
@@ -507,4 +538,8 @@ a {
   row-gap: 32px;
   align-content: flex-start;
   padding-top: 16px;
+}
+
+.links-hover:hover {
+  color: var(--color-primary-light);
 }
