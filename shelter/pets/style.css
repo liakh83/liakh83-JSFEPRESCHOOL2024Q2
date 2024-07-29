@@ -100,6 +100,7 @@ a {
   border-bottom: 3px solid var(--color-primary);
   padding-bottom: 3px;
   color: var(--color-dark-3xl);
+  cursor: default;
 }
 
 /* block our friends */
@@ -201,6 +202,7 @@ a {
   border-radius: 100px;
   border: 2px solid var(--color-primary);
   text-align: center;
+  transition: 0.3s;
 }
 
 .active {
@@ -211,10 +213,14 @@ a {
   border: 2px solid var(--color-dark-s);
   cursor: not-allowed;
 }
- 
+
 .button-hover:hover {
   background: var(--color-primary-light);
   border-color: var(--color-primary-light);
+}
+
+.cursor {
+  cursor: pointer;
 }
 
 .text-button {
