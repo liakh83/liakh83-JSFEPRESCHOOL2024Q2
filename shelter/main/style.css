@@ -321,7 +321,7 @@ a {
 
 .card-hover:hover {
   background: var(--color-light-xl);
-  box-shadow: 0 2px 35px 14px rgba(13, 13, 13, 0.4);
+  box-shadow: 0 2px 35px 14px rgba(13, 13, 13, 0.04);
 }
 
 .card-hover:hover .button-hover {
