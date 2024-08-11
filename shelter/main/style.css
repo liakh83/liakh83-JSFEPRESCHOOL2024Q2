@@ -139,7 +139,7 @@ a {
   align-items: center;
 }
 
-@media screen and (max-width: 730px) {
+@media screen and (max-width: 760px) {
   .menu-list {
     display: none;
   }
@@ -175,6 +175,22 @@ a {
   line-height: 160%;
   color: var(--color-light-s);
   cursor: default;
+}
+
+/* burger menu */
+@media screen and (max-width: 760px) {
+  .burger-menu {
+    display: flex;
+    flex-direction: column;
+    row-gap: 7px;
+    width: 30px;
+    height: 22px;
+  }
+  .menu-line {
+    display: inline-block;
+    border: 2px solid var(--color-primary);
+    width: 100%;
+  }
 }
 
 /* block not only */

@@ -31,6 +31,7 @@
   --color-dark-3xl: #292929;
   --color-primary: #f1cdb3;
   --color-primary-light: #fddcc4;
+  --color-dark: #000
 }
 
 html {
@@ -118,6 +119,22 @@ a {
 @media screen and (max-width: 765px) {
   .menu-list {
     display: none;
+  }
+}
+
+/* burger menu */
+@media screen and (max-width: 760px) {
+  .burger-menu {
+    display: flex;
+    flex-direction: column;
+    row-gap: 7px;
+    width: 30px;
+    height: 22px;
+  }
+  .menu-line {
+    display: inline-block;
+    border: 2px solid var(--color-dark);
+    width: 100%;
   }
 }
 
@@ -448,6 +465,10 @@ a {
     height: 269px;
   }
   .link-margin-3 {
-    margin-top: 3px;
+    margin-top: 2px;
+  }
+
+  .link-margin-4 {
+    margin-top: 5px;
   }
 }
