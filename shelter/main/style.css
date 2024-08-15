@@ -139,7 +139,7 @@ a {
   align-items: center;
 }
 
-@media screen and (max-width: 760px) {
+@media screen and (width < 768px) {
   .menu-list {
     display: none;
   }
@@ -178,7 +178,7 @@ a {
 }
 
 /* burger menu */
-@media screen and (max-width: 760px) {
+@media screen and (width < 768px) {
   .burger-menu {
     display: flex;
     flex-direction: column;
