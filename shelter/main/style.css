@@ -186,6 +186,7 @@ a {
     width: 30px;
     height: 22px;
   }
+  
   .menu-line {
     display: inline-block;
     border: 2px solid var(--color-primary);
