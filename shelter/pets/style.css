@@ -31,7 +31,7 @@
   --color-dark-3xl: #292929;
   --color-primary: #f1cdb3;
   --color-primary-light: #fddcc4;
-  --color-dark: #000
+  --color-dark: #000;
 }
 
 html {
@@ -125,19 +125,37 @@ a {
 /* burger menu */
 @media screen and (width < 768px) {
   .burger-menu {
-    display: flex;
-    flex-direction: column;
-    row-gap: 7px;
-    width: 30px;
-    height: 22px;
+    position: relative;
+    display: block;
+    width: 30.5px; 
+    height: 23px;
   }
   .menu-line {
+    position: absolute;
     display: inline-block;
     border: 2px solid var(--color-dark);
     width: 100%;
+    top: calc(50% - 1px);
+  }
+
+  .burger-menu::before,
+  .burger-menu::after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    border: 2px solid var(--color-dark);
+    left: 0;
+    right: 0;
+  }
+
+  .burger-menu::before {
+    top: 0;
+  }
+
+  .burger-menu::after {
+    bottom: 0;
   }
 }
-
 /* block our friends */
 
 .main {
@@ -288,7 +306,7 @@ a {
   .slider {
     justify-content: space-around;
     padding: 40px 15px 47px;
-}
+  }
 }
 
 /* button pagination */
