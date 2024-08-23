@@ -188,7 +188,7 @@ a {
 /* burger menu */
 
 .burger-menu {
-  display: none;
+display: none;
 }
 
 @media screen and (width < 768px) {
@@ -202,7 +202,7 @@ a {
 
   .burger-menu.turn {
     transform: rotate(90deg);
-    transition: 0.3s ease-in-out;
+    transition: 0.5s ease-in-out;
   }
 
   .menu-line {

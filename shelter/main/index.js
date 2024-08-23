@@ -14,15 +14,26 @@ burgerTurn.addEventListener('click', (event) => {
 });
 
 navVisible.addEventListener('click', (event) => {
-    burgerTurn.classList.toggle('turn');
-    document.body.classList.toggle('scroll');
-    navVisible.classList.toggle('visible');
-    menuBackground.classList.toggle('active');
+    burgerTurn.classList.remove('turn');
+    document.body.classList.remove('scroll');
+    navVisible.classList.remove('visible');
+    menuBackground.classList.remove('active');
 });
 
 menuBackground.addEventListener('click', (event) => {
-    burgerTurn.classList.toggle('turn');
-    document.body.classList.toggle('scroll');
-    navVisible.classList.toggle('visible');
-    menuBackground.classList.toggle('active');
+    burgerTurn.classList.remove('turn');
+    document.body.classList.remove('scroll');
+    navVisible.classList.remove('visible');
+    menuBackground.classList.remove('active');
 });
+
+// Pop-up
+
+fetch('assets/pets.json')
+.then(response => {
+    return response.json(); 
+}
+)
+.then(pets => {
+    console.log(pets);
+})
