@@ -29,11 +29,18 @@ menuBackground.addEventListener('click', (event) => {
 
 // Pop-up
 
-fetch('assets/pets.json')
+fetch('./assets/pets.json')
 .then(response => {
     return response.json(); 
-}
-)
-.then(pets => {
-    console.log(pets);
 })
+// .then(pets => {
+//     console.log(pets);
+// })
+
+.then(pets => {
+    pets.forEach(animal => {
+      console.log(animal.name);
+    });
+  })
+
+  

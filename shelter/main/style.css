@@ -646,6 +646,49 @@ display: none;
   padding: 0 53px;
 }
 
+/* Pop-up in block our friends */
+
+/* .display-none {
+  display: none;
+} */
+
+.pop-up__background {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(41, 41, 41, 0.6);
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+
+.pop-up__container {
+  position: relative;
+  max-width: 900px;
+  max-height: 500px;
+  border-radius: 9px;
+  background: var(--color-light-s);
+  margin: 0 auto;
+  top: 40vh
+}
+
+
+
+.button-modal {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 100px;
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  right: 0;
+}
+  
+
+  
+
+
 @media screen and (max-width: 1275px) {
   .container-card {
     padding: 0 4vw;
