@@ -571,8 +571,10 @@ a {
 }
 
 .slider {
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .box-2 {
@@ -642,10 +644,50 @@ a {
 
 .container-card {
   display: flex;
-  column-gap: 90px;
-  padding: 0 53px;
+  max-width: 990px;
+  margin: 0 auto;
+  overflow: hidden;
 }
 
+.card-slider {
+  display: flex;
+  column-gap: 90px;
+}
+
+.card-slider-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+  left: -990px;
+}
+
+@keyframes left-move {
+  from {
+    left: -990px;
+  }
+  to {
+    left: 0px;
+  }
+}
+
+.transition-left {
+  animation-name: left-move;
+  animation-duration: 5s;
+}
+
+@keyframes right-move {
+  from {
+    left: -990px;
+  }
+  to {
+    left: -1980px;
+  }
+}
+
+.transition-right {
+  animation-name: right-move;
+  animation-duration: 5s;
+}
 /* Pop-up in block our friends */
 
 .display-none {
@@ -687,21 +729,27 @@ a {
 
 @media screen and (max-width: 1275px) {
   .container-card {
-    padding: 0 4vw;
+    margin: 0 4vw;
+  }
+  .card-slider {
     column-gap: 7vw;
   }
 }
 
 @media screen and (max-width: 1185px) {
   .container-card {
-    padding: 0 3vw;
+    margin: 0 3vw;
+  }
+  .card-slider {
     column-gap: 5vw;
   }
 }
 
 @media screen and (max-width: 1100px) {
   .container-card {
-    padding: 0 1.5vw;
+    margin: 0 1.5vw;
+  }
+  .card-slider {
     column-gap: 2.4vw;
   }
 }
@@ -714,14 +762,14 @@ a {
 
 @media screen and (max-width: 780px) {
   .container-card {
-    padding: 0 12px;
+    margin: 0 12px;
     column-gap: 40px;
   }
 }
 
 @media screen and (max-width: 760px) {
   .container-card {
-    padding: 0 1.5vw;
+    margin: 0 1.5vw;
     column-gap: 2.4vw;
   }
 
