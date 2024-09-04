@@ -625,6 +625,8 @@ a {
   border-radius: 100px;
   padding: 15px 45px;
   transition: 0.3s linear;
+  background-color: var(--color-light-s);
+  cursor: pointer;
 }
 
 .text-our {
@@ -672,7 +674,7 @@ a {
 
 .transition-left {
   animation-name: left-move;
-  animation-duration: 5s;
+  animation-duration: 4s;
 }
 
 @keyframes right-move {
@@ -686,7 +688,7 @@ a {
 
 .transition-right {
   animation-name: right-move;
-  animation-duration: 5s;
+  animation-duration: 4s;
 }
 /* Pop-up in block our friends */
 
