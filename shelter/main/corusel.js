@@ -105,30 +105,115 @@ const leftCards = document.querySelector("#left-cards");
 const centerCards = document.querySelector("#center-cards");
 const rightCards = document.querySelector("#right-cards");
 
-// function create card
+const modalWrapper = document.querySelector(".pop-up__wrapper");
+
+// function create card and pop-up 
 
 const cardPets = (i) => {
+
+  const cardPet = document.createElement("div");
+  cardPet.classList.add("card", "card-hover");
+
+  const imgPet = document.createElement("img");
+  imgPet.src = pets[i].img;
+  imgPet.alt = pets[i].type;
+  imgPet.classList.add("img-card");
+  cardPet.appendChild(imgPet);
+
+  const namePet = document.createElement("p");
+  namePet.textContent = pets[i].name;
+  namePet.classList.add("text-our");
+  cardPet.appendChild(namePet);
+
+  const buttonPet = document.createElement("button");
+  buttonPet.textContent = "Learn more";
+  buttonPet.classList.add("button-card", "button-text", "button-hover");
+  cardPet.appendChild(buttonPet);
+
+  const background = document.createElement("div");
+  background.classList.add("pop-up__background","display-none");
+  modalWrapper.append(background);
+
   const card = document.createElement("div");
-  card.classList.add("card", "card-hover");
+  card.classList.add("pop-up__container");
+  background.append(card);
 
   const img = document.createElement("img");
   img.src = pets[i].img;
   img.alt = pets[i].type;
-  img.classList.add("img-card");
-  card.appendChild(img);
+  img.classList.add("img-popup");
+  card.append(img);
 
-  const name = document.createElement("p");
+  const content = document.createElement("div");
+  content.classList.add("pop-up__content");
+  card.append(content);
+
+  const name = document.createElement("h3");
   name.textContent = pets[i].name;
-  name.classList.add("text-our");
-  card.appendChild(name);
+  name.classList.add("title3-popup");
+  content.append(name);
+
+  const type = document.createElement("h4");
+  type.textContent = ` ${pets[i].type} - ${pets[i].breed}`;
+  type.classList.add("title4-popup");
+  content.append(type);
+
+  const description = document.createElement("p");
+  description.textContent = pets[i].description;
+  description.classList.add("text-popup", "gap-popup");
+  content.append(description);
+
+  const list = document.createElement("ul");
+  list.classList.add("list-popup");
+  content.append(list);
+
+  const age = document.createElement("li");
+  age.innerHTML = `<strong>Age: </strong>${pets[i].age}`;
+  age.classList.add("text-popup");
+  list.append(age);
+
+  const inoculations = document.createElement("li");
+  inoculations.innerHTML = `<strong>Inoculations: </strong>${pets[i].inoculations}`;
+  inoculations.classList.add("text-popup");
+  list.append(inoculations);
+
+  const diseases = document.createElement("li");
+  diseases.innerHTML = `<strong>Diseases: </strong>${pets[i].diseases}`;
+  diseases.classList.add("text-popup",);
+  list.append(diseases);
+
+  const parasites = document.createElement("li");
+  parasites.innerHTML = `<strong>Parasites: </strong>${pets[i].parasites}`;
+  parasites.classList.add("text-popup");
+  list.append(parasites);
 
   const button = document.createElement("button");
-  button.textContent = "Learn more";
-  button.classList.add("button-card", "button-text", "button-hover");
-  card.appendChild(button);
+  button.innerHTML = `&times;`;
+  button.classList.add("button-popup");
+  card.append(button);
 
-  return card;
+  cardPet.addEventListener("click", (event) => {
+    background.classList.remove("display-none");
+    document.body.classList.add("scroll");
+    });
+
+  background.addEventListener("click", (event) => {
+    background.classList.add("display-none");
+    document.body.classList.remove("scroll");
+  });
+
+  button.addEventListener("click", (event) =>{
+    background.classList.add("display-none");
+    document.body.classList.remove("scroll");
+  });
+    
+  card.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
+
+    return cardPet;
 };
+
 
 function firstScreen(side) {
   for (let card = 0; card < 3; card++) {
@@ -184,8 +269,4 @@ slider.addEventListener("animationend", (animationEvent) => {
   btnLeft.addEventListener("click", leftMove);
   btnRight.addEventListener("click", rightMove);
 });
-
-// pop-up 
-
-// function create modal window
 
