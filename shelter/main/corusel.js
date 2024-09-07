@@ -107,11 +107,11 @@ const rightCards = document.querySelector("#right-cards");
 
 const modalWrapper = document.querySelector(".pop-up__wrapper");
 
-// function create card and pop-up 
+// function create card and pop-up
 
 const cardPets = (i) => {
-
   const cardPet = document.createElement("div");
+  cardPet.id = `number-${i}`;
   cardPet.classList.add("card", "card-hover");
 
   const imgPet = document.createElement("img");
@@ -130,8 +130,11 @@ const cardPets = (i) => {
   buttonPet.classList.add("button-card", "button-text", "button-hover");
   cardPet.appendChild(buttonPet);
 
+  // popup
+
   const background = document.createElement("div");
-  background.classList.add("pop-up__background","display-none");
+  background.classList.add("pop-up__background", "display-none");
+  background.id = `number-${i}`;
   modalWrapper.append(background);
 
   const card = document.createElement("div");
@@ -179,7 +182,7 @@ const cardPets = (i) => {
 
   const diseases = document.createElement("li");
   diseases.innerHTML = `<strong>Diseases: </strong>${pets[i].diseases}`;
-  diseases.classList.add("text-popup",);
+  diseases.classList.add("text-popup");
   list.append(diseases);
 
   const parasites = document.createElement("li");
@@ -192,28 +195,29 @@ const cardPets = (i) => {
   button.classList.add("button-popup");
   card.append(button);
 
+  // add listener for popup and card pets
+
   cardPet.addEventListener("click", (event) => {
     background.classList.remove("display-none");
     document.body.classList.add("scroll");
-    });
+  });
 
   background.addEventListener("click", (event) => {
     background.classList.add("display-none");
     document.body.classList.remove("scroll");
   });
 
-  button.addEventListener("click", (event) =>{
+  button.addEventListener("click", (event) => {
     background.classList.add("display-none");
     document.body.classList.remove("scroll");
   });
-    
+
   card.addEventListener("click", (event) => {
     event.stopPropagation();
   });
 
-    return cardPet;
+  return cardPet;
 };
-
 
 function firstScreen(side) {
   for (let card = 0; card < 3; card++) {
@@ -260,7 +264,7 @@ slider.addEventListener("animationend", (animationEvent) => {
   } else {
     slider.classList.remove("transition-right");
     slider.classList.remove("transition-left");
-
+    
     centerCards.innerHTML = rightCards.innerHTML;
     rightCards.innerHTML = "";
     firstScreen(rightCards);
@@ -269,4 +273,3 @@ slider.addEventListener("animationend", (animationEvent) => {
   btnLeft.addEventListener("click", leftMove);
   btnRight.addEventListener("click", rightMove);
 });
-
