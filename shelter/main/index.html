@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="style.css" />
     <title>Shelter</title>
   </head>
-  <body>
+  <body class>
+    <div class="menu-background"></div>
     <div class="background">
       <div class="first-block">
         <!-- logo -->
@@ -17,7 +18,7 @@
             <p class="logo-text">Shelter for pets in Boston</p>
           </a>
           <!-- navigation -->
-          <nav>
+          <nav class="nav__background">
             <ul class="menu-list">
               <li class="menu-item">
                 <span class="nav-link-first">About the shelter</span>
@@ -36,13 +37,11 @@
                 <a href="#contacts" class="nav-link header-hover">Contacts</a>
               </li>
             </ul>
-            <!-- burger menu -->
-            <span class="burger-menu">
-              <span class="menu-line"></span>
-              <span class="menu-line"></span>
-              <span class="menu-line"></span>
-            </span>
           </nav>
+          <!-- burger menu -->
+          <span class="burger-menu">
+            <span class="menu-line"></span>
+          </span>
         </header>
         <!-- block not only -->
         <div class="container-not-only">
@@ -102,7 +101,7 @@
               are&nbsp;looking&nbsp;for&nbsp;a&nbsp;house
             </h3>
             <div class="slider">
-              <button class="button-arrow arrow-hover">
+              <button class="button-arrow btn-left arrow-hover">
                 <svg
                   width="14"
                   height="6"
@@ -118,23 +117,13 @@
                 </svg>
               </button>
               <div class="container-card">
-                <div class="card card-hover number-1">
-                  <img src="assets/img/pets-katrine.png" alt="cat" />
-                  <p class="text-our">Katrine</p>
-                  <a class="button-card button-text button-hover">Learn more</a>
-                </div>
-                <div class="card card-hover number-2">
-                  <img src="assets/img/pets-jennifer.png" alt="puppy" />
-                  <p class="text-our">Jennifer</p>
-                  <a class="button-card button-text button-hover">Learn more</a>
-                </div>
-                <div class="card card-hover number-3">
-                  <img src="assets/img/pets-woody.png" alt="dog" />
-                  <p class="text-our">Woody</p>
-                  <a class="button-card button-text button-hover">Learn more</a>
+                <div class="card-slider-wrapper">
+                  <div id="left-cards" class="card-slider"></div>
+                  <div id="center-cards" class="card-slider"></div>
+                  <div id="right-cards" class="card-slider"></div>
                 </div>
               </div>
-              <button class="button-arrow arrow-hover">
+              <button class="button-arrow btn-right arrow-hover">
                 <svg
                   width="14"
                   height="6"
@@ -151,6 +140,9 @@
               class="button-primary button-text button-hover"
               >Get to know the rest</a
             >
+            <!-- Pop-up -->
+
+            <div class="pop-up__wrapper"></div>
           </section>
         </div>
       </div>
@@ -321,6 +313,7 @@
         </div>
       </div>
     </footer>
-    <script src="index.js"></script>
+    <script src="burger.js" defer></script>
+    <script src="corusel.js" defer></script>
   </body>
 </html>
