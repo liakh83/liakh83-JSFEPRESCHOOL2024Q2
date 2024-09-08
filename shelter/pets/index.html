@@ -7,7 +7,8 @@
     <link rel="icon" href="../main/assets/img/favicon.ico" />
     <title>Shelter</title>
   </head>
-  <body>
+  <body class>
+    <div class="menu-background"></div>
     <header class="heder">
       <div class="container">
         <!-- logo  -->
@@ -16,30 +17,30 @@
           <p class="logo-text">Shelter for pets in Boston</p>
         </a>
         <!-- navigation -->
-        <nav>
+        <nav class="nav__background no-visble">
           <ul class="menu-list">
-            <li>
+            <li class="menu-item">
               <a href="../main/index.html" class="nav-link header-hover"
                 >About the shelter</a
               >
             </li>
-            <li>
+            <li class="menu-item">
               <span class="nav-link line">Our pets</span>
             </li>
-            <li>
+            <li class="menu-item">
               <a href="../main/index.html#help" class="nav-link header-hover"
                 >Help the shelter</a
               >
             </li>
-            <li>
+            <li class="menu-item">
               <a href="#contacts" class="nav-link header-hover">Contacts</a>
             </li>
           </ul>
-          <!-- burger menu -->
-          <span class="burger-menu">
-            <span class="menu-line"></span>
-          </span>
         </nav>
+        <!-- burger menu -->
+        <span class="burger-menu">
+          <span class="menu-line"></span>
+        </span>
       </div>
     </header>
     <main class="main">
@@ -48,65 +49,18 @@
         <h2 class="title-3 box-2">
           Our&nbsp;friends&nbsp;who are&nbsp;looking&nbsp;for&nbsp;a&nbsp;house
         </h2>
-        <div class="slider">
-          <!-- <div class="card card-hover number-1">
-            <img src="../main/assets/img/pets-katrine.png" alt="cat" />
-            <p class="text-our">Katrine</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-2">
-            <img src="../main/assets/img/pets-jennifer.png" alt="puppy" />
-            <p class="text-our">Jennifer</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-3">
-            <img src="../main/assets/img/pets-woody.png" alt="dog" />
-            <p class="text-our">Woody</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-4">
-            <img src="image/pets-sophia.png" alt="dog" />
-            <p class="text-our">Sophia</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-5">
-            <img src="image/pets-timmy.png" alt="dog" />
-            <p class="text-our">Timmy</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-6">
-            <img src="image/pets-charly.png" alt="dog" />
-            <p class="text-our">Charly</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-7">
-            <img src="image/pets-scarlet.png" alt="dog" />
-            <p class="text-our">Scarlett</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-          <div class="card card-hover number-8">
-            <img src="image/pets-fredie.png" alt="cat" />
-            <p class="text-our">Freddie</p>
-            <a class="button-card button-text button-hover">Learn more</a>
-          </div>
-        </div> -->
+        <div class="slider__wrapper">
+          <div class="slider"></div>
+        </div>
         <!-- Pop-up -->
         <div class="pop-up__wrapper"></div>
-       <!-- button pagination  -->
+        <!-- button pagination  -->
         <nav class="navigation">
-          <button class="pagination no-active">
-            <img src="image/marks-left-double.png" alt="quotation marks" />
-          </button>
-          <button class="pagination no-active">
-            <img src="image/marks-left-small.png" alt="quotation marks" />
-          </button>
-          <button class="pagination active text-button">1</button>
-          <button class="pagination button-hover cursor">
-            <img src="image/marks-right-small.png" alt="quotation marks" />
-          </button>
-          <button class="pagination button-hover cursor">
-            <img src="image/marks-right-double.png" alt="quotation marks" />
-          </button>
+          <button class="pagination no-active btn-double-left ">&lt;&lt;</button>
+          <button class="pagination no-active btn-left">&lt;</button>
+          <button class="pagination active text-button btn-active">1</button>
+          <button class="pagination button-hover cursor btn-right">&gt;</button>
+          <button class="pagination button-hover cursor btn-double-right">&gt;&gt;</button>
         </nav>
       </section>
     </main>
@@ -166,6 +120,6 @@
         />
       </div>
     </footer>
-    <script src="index.js"></script>
+    <script src="index.js" defer></script>
   </body>
 </html>

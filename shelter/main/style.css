@@ -235,17 +235,22 @@ a {
 
 /* menu-mobile */
 @media screen and (width < 768px) {
-  .nav__background.visible {
+  .nav__background {
     display: inline-block;
     position: fixed;
     top: 0;
-    right: 0;
+    right: -100%;
     width: 320px;
     height: 100vh;
     background-color: var(--color-dark-3xl);
     z-index: 10;
     padding-top: calc(50vh - 163px);
     text-align: -webkit-center;
+    transition: right .6s linear;
+  }
+  
+  .nav__background.visible {
+    right: 0;
   }
 
   .menu-background.active {
