@@ -1,11 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/images/icon/favicon.png" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap");
+    </style>
     <title>Audio player</title>
-</head>
-<body>
-    
-</body>
+  </head>
+  <body>
+    <div class="wrapper">
+      <img
+        class="background"
+        src="assets/images/img-cover/image1.jpeg"
+        alt="boy"
+      />
+      <div class="container">
+        <main class="main">
+          <section class="image">
+            <img
+              class="cover"
+              src="assets/images/img-cover/image1.jpeg"
+              alt="boy"
+            />
+          </section>
+          <section class="text">
+            <p>Text name song</p>
+          </section>
+          <section class="control">
+            <input type="range" name="track" id="time" />
+            <div class="control-btn">
+              <img
+                class="btn prev"
+                src="assets/images/svg/backward.png"
+                alt="arrow"
+              />
+              <img class="btn play" src="assets/images/svg/play.png" alt="" />
+              <img class="btn pause" src="assets/images/svg/pause.png" alt="" />
+              <img
+                class="btn next"
+                src="assets/images/svg/forward.png"
+                alt=""
+              />
+            </div>
+            <input type="range" name="loud" id="volume" />
+          </section>
+        </main>
+        <footer class="footer"></footer>
+      </div>
+    </div>
+  </body>
 </html>
