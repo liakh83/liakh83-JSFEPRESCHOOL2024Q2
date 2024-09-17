@@ -11,13 +11,14 @@
     <title>Audio player</title>
   </head>
   <body>
+    <img
+    class="background"
+    src="assets/images/img-cover/image1.jpeg"
+    alt="boy"
+  />
+    <audio src="assets/songs/Skillet - Feel Invincible.mp3" id="music"></audio>
     <div class="wrapper">
-      <img
-        class="background"
-        src="assets/images/img-cover/image1.jpeg"
-        alt="boy"
-      />
-      <div class="container">
+     <div class="container">
         <main class="main">
           <section class="image">
             <img
@@ -27,29 +28,39 @@
             />
           </section>
           <section class="text">
-            <p>Text name song</p>
+            <p class="name-autor">Skillet</p>
+            <p class="name-song">Feel Invincible</p>
           </section>
           <section class="control">
-            <input type="range" name="track" id="time" />
+            <div class="sidebar">
+
+              <div class="start-time">12</div>
+              <input type="range" name="track" id="time-bar" />
+              <div class="last-time">1234</div>
+            </div>
             <div class="control-btn">
               <img
                 class="btn prev"
                 src="assets/images/svg/backward.png"
                 alt="arrow"
               />
-              <img class="btn play" src="assets/images/svg/play.png" alt="" />
-              <img class="btn pause" src="assets/images/svg/pause.png" alt="" />
+              <img
+                class="btn play"
+                src="assets/images/svg/play.png"
+                alt="arrow"
+              />
               <img
                 class="btn next"
                 src="assets/images/svg/forward.png"
-                alt=""
+                alt="arrow"
               />
             </div>
-            <input type="range" name="loud" id="volume" />
+            <input type="range" name="loud" id="volume-bar" />
           </section>
         </main>
         <footer class="footer"></footer>
       </div>
     </div>
+    <script defer src="index.js"></script>
   </body>
-</html>
+  </html>

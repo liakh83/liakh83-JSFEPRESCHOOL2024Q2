@@ -53,18 +53,22 @@
 }
 
 .text {
+  display: flex;
+  flex-direction: column;
+  justify-content:center;
   color: white;
   text-align: center;
+
 }
 
 #time {
-  padding: 5px;
-  width: 230px;
+  padding: 8px;
+  width: 250px;
 }
 
 #volume {
-  padding: 5px;
-  width: 230px;
+  padding: 10px;
+  width: 5rem;
 }
 
 .btn {
@@ -73,8 +77,15 @@
   width: 52px;
   height: 52px;
   margin: 0 10px;
+  text-align: center;
 }
 
 .control-btn {
   display: flex;
+}
+
+.sidebar {
+  display: flex;
+  column-gap: 10px;
+  padding: 5px;
 }
