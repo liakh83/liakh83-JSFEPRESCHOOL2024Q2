@@ -24,17 +24,19 @@ btnPlayStop.addEventListener("click", (event) => {
   }
 });
 
+let indexList = 0;
+
 const listMusic = [
   {
     name: "Skillet",
     text: "Feel Invincible",
-    src: "./assets/songs/Skillet - Feel Invincible.mp3",
+    src: "./assets/songs/Invincible.mp3",
     img: "./assets/images/img-cover/image1.jpeg",
   },
   {
     name: "Egzod, Maestro Chives, Neoni",
     text: "Royalty",
-    src: "./assets/songs//Egzod, Maestro Chives, Neoni - Royalty.mp3",
+    src: "./assets/songs/Royalty.mp3",
     img: "./assets/images/img-cover/image2.jpeg",
   },
 ];
@@ -44,10 +46,8 @@ let imgBackground = document.querySelector(".background"),
   nameAuthor = document.querySelector(".name-author"),
   nameSong = document.querySelector(".name-song");
 
-let indexList = 0;
-
 function changeMusic() {
-  const index = listMusic[indexList];
+   const index = listMusic[indexList]
   imgBackground.src = index.img;
   audio.src = index.src;
   imgCover.src = index.img;
@@ -77,4 +77,56 @@ btnPrev.addEventListener("click", () => {
   play();
 });
 
+// Time bar
 
+let startTime = document.querySelector(".start-time"),
+  lastTime = document.querySelector(".last-time"),
+  barTime = document.querySelector("#time-bar");
+
+audio.addEventListener("loadedmetadata", () => {
+  const duration = audio.duration;
+  const currentTime = audio.currentTime;
+  lastTime.innerHTML = countTime(duration);
+  startTime.innerHTML = countTime(currentTime);
+});
+
+function countTime(e) {
+  const minutes = Math.floor(e / 60)
+    .toString()
+    .padStart(1, 0);
+  const seconds = Math.floor(e % 60)
+    .toString()
+    .padStart(2, 0);
+  return `${minutes} : ${seconds}`;
+}
+
+function timeUpdate() {
+  const currentTime = audio.currentTime;
+  const duration = audio.duration;
+  const v = ((currentTime / duration) * 100).toFixed(2);
+  barTime.value = parseFloat(v);
+  barTime.style.background = `linear-gradient(to right, #000 ${v}%, #fff ${v}%)`;
+  startTime.innerHTML = countTime(currentTime);
+ }
+
+ audio.addEventListener("ended", (event) => {
+console.log(event.target)
+     indexList++;
+    if (indexList >= listMusic.length) {
+      indexList = 0;
+      console.log(indexList)
+    }
+    changeMusic();
+    play();
+ })
+
+audio.addEventListener("timeupdate", timeUpdate);
+
+function changeTime(e) {
+  const width = this.clientWidth;
+  let clickX = e.offsetX;
+  const duration = audio.duration;
+  audio.currentTime = (clickX / width) * duration;
+}
+
+barTime.addEventListener("click", changeTime);

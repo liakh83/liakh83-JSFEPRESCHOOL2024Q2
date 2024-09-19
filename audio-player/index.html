@@ -12,13 +12,13 @@
   </head>
   <body>
     <img
-    class="background"
-    src="assets/images/img-cover/image1.jpeg"
-    alt="boy"
-  />
-    <audio src="assets/songs/Skillet - Feel Invincible.mp3" id="music"></audio>
+      class="background"
+      src="assets/images/img-cover/image1.jpeg"
+      alt="boy"
+    />
+    <audio src="assets/songs/Invincible.mp3" id="music"></audio>
     <div class="wrapper">
-     <div class="container">
+      <div class="container">
         <main class="main">
           <section class="image">
             <img
@@ -33,10 +33,9 @@
           </section>
           <section class="control">
             <div class="sidebar">
-
-              <div class="start-time">12</div>
-              <input type="range" name="track" id="time-bar" />
-              <div class="last-time">1234</div>
+              <div class="start-time"></div>
+              <input  id="time-bar" type="range" name="track" min="0" max="100"  value="0" />
+              <div class="last-time"></div>
             </div>
             <div class="control-btn">
               <img
@@ -55,12 +54,12 @@
                 alt="arrow"
               />
             </div>
-            <input type="range" name="loud" id="volume-bar" />
+            <input type="range" name="loud" min="0" max="100" value="0" id="volume-bar" />
           </section>
         </main>
         <footer class="footer"></footer>
       </div>
     </div>
-    <script defer src="index.js"></script>
+    <script src="index.js" defer></script>
   </body>
-  </html>
+</html>
