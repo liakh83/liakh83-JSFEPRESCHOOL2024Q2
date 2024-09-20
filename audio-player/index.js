@@ -1,25 +1,27 @@
 let audio = document.querySelector("#music"),
   btnPlayStop = document.querySelector(".play");
 
-let num = 0;
+let isPlay = false;
 
 function play() {
   btnPlayStop.src = "./assets/images/svg/pause.png";
   audio.play();
+  isPlay = true;
 }
 
 function pause() {
   btnPlayStop.src = "./assets/images/svg/play.png";
   audio.pause();
+  isPlay = false;
 }
 
 btnPlayStop.addEventListener("click", (event) => {
-  num++;
 
-  if (num % 2 !== 0) {
+  if (!isPlay) {
+    btnPlayStop.classList.add("play-color");
     play();
-  }
-  if (num % 2 === 0) {
+  } else {
+    btnPlayStop.classList.remove("play-color");
     pause();
   }
 });
@@ -39,6 +41,18 @@ const listMusic = [
     src: "./assets/songs/Royalty.mp3",
     img: "./assets/images/img-cover/image2.jpeg",
   },
+  {
+    name: "Evanescence",
+    text: "Bring me to life",
+    src: "./assets/songs/Evanescence_Bring_Me_To_Life.mp3",
+    img: "./assets/images/img-cover/image3.jpeg",
+  },
+  {
+    name: "New Jeans",
+    text: "Gods",
+    src: "./assets/songs/NewJeans__GODS.mp3",
+    img: "./assets/images/img-cover/image4.jpeg",
+  },
 ];
 
 let imgBackground = document.querySelector(".background"),
@@ -47,7 +61,7 @@ let imgBackground = document.querySelector(".background"),
   nameSong = document.querySelector(".name-song");
 
 function changeMusic() {
-   const index = listMusic[indexList]
+  const index = listMusic[indexList];
   imgBackground.src = index.img;
   audio.src = index.src;
   imgCover.src = index.img;
@@ -107,18 +121,18 @@ function timeUpdate() {
   barTime.value = parseFloat(v);
   barTime.style.background = `linear-gradient(to right, #000 ${v}%, #fff ${v}%)`;
   startTime.innerHTML = countTime(currentTime);
- }
+}
 
- audio.addEventListener("ended", (event) => {
-console.log(event.target)
-     indexList++;
-    if (indexList >= listMusic.length) {
-      indexList = 0;
-      console.log(indexList)
-    }
-    changeMusic();
-    play();
- })
+audio.addEventListener("ended", (event) => {
+  console.log(event.target);
+  indexList++;
+  if (indexList >= listMusic.length) {
+    indexList = 0;
+    console.log(indexList);
+  }
+  changeMusic();
+  play();
+});
 
 audio.addEventListener("timeupdate", timeUpdate);
 
