@@ -76,6 +76,7 @@ btnNext.addEventListener("click", () => {
   if (indexList > listMusic.length - 1) {
     indexList = 0;
   }
+  btnPlayStop.classList.add("play-color");
   changeMusic();
   play();
 });
@@ -87,6 +88,7 @@ btnPrev.addEventListener("click", () => {
   if (indexList < 0) {
     indexList = listMusic.length - 1;
   }
+  btnPlayStop.classList.add("play-color");
   changeMusic();
   play();
 });
@@ -144,3 +146,27 @@ function changeTime(e) {
 }
 
 barTime.addEventListener("click", changeTime);
+
+const volume = document.querySelector("#volume-bar")
+const onOffVolume = document.querySelector(".volume-img");
+
+volume.addEventListener("input", function() {
+  audio.volume = volume.value
+})
+
+let isMuted = false;
+
+onOffVolume.addEventListener("click", () => {
+ if(!isMuted) {
+  audio.muted = true;
+  onOffVolume.src = "./assets/images/volume/volume1.png";
+  onOffVolume.alt = "off";
+  volume.value = 0; 
+ } else {
+  audio.muted = false;
+  onOffVolume.src = "./assets/images/volume/volume.png";
+  onOffVolume.alt = "on"
+  volume.value = 0.4;
+ }
+  isMuted = !isMuted;
+})
