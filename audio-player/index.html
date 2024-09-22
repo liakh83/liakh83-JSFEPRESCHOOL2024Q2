@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/images/icon/favicon.png" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap");
+    </style>
+    <title>Audio player</title>
+  </head>
+  <body>
+    <img
+      class="background"
+      src="assets/images/img-cover/image1.jpeg"
+      alt="boy"
+    />
+    <audio src="assets/songs/Invincible.mp3" id="music"></audio>
+    <div class="wrapper">
+      <div class="container">
+        <main class="main">
+          <section class="image">
+            <img
+              class="cover"
+              src="assets/images/img-cover/image1.jpeg"
+              alt="boy"
+            />
+          </section>
+          <section class="text">
+            <p class="name-author">Skillet</p>
+            <p class="name-song">Feel Invincible</p>
+          </section>
+          <section class="control">
+            <div class="sidebar">
+              <div class="start-time"></div>
+              <input
+                id="time-bar"
+                class="thumb"
+                type="range"
+                name="track"
+                min="0"
+                max="100"
+                value="0"
+              />
+              <div class="last-time"></div>
+            </div>
+            <div class="control-btn">
+              <img
+                class="btn prev"
+                src="assets/images/svg/backward.png"
+                alt="arrow"
+              />
+              <img
+                class="btn play"
+                src="assets/images/svg/play.png"
+                alt="arrow"
+              />
+              <img
+                class="btn next"
+                src="assets/images/svg/forward.png"
+                alt="arrow"
+              />
+            </div>
+            <div class="volume-wrapper">
+              <div>
+                <img
+                  class="volume-img"
+                  src="./assets/images/volume/volume.png"
+                  alt=""
+                />
+              </div>
+              <input
+                type="range"
+                class="thumb"
+                name="loud"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.4"
+                id="volume-bar"
+              />
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <footer class="footer-wrapper">
+      <div>
+        <p>
+          © 2024
+          <a href="https://github.com/liakh83" class="contact-link">liakh83</a>
+        </p>
+      </div>
+      <a
+        href="https://rs.school/courses/javascript-preschool-ru"
+        class="contact-link"
+      >
+        <img
+          src="./assets/images/logo/rsschool-logo.svg"
+          alt="rsschool-logo"
+          width="120"
+          height="45"
+        />
+      </a>
+    </footer>
+    <script src="index.js" defer></script>
+  </body>
+</html>
