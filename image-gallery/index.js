@@ -2,7 +2,7 @@ let query = "summer";
 const main = document.querySelector(".main");
 
 async function getData(query) {
-  let url = `https://api.unsplash.com/search/photos?query=${query}&per_page=28&orientation=landscape&client_id=WLNjcTJLySXzy3g6t81KmGyhgHQPOPUsgLMNft4EEeE`;
+  let url = `https://api.unsplash.com/search/photos?query=${query}&per_page=30&orientation=landscape&client_id=WLNjcTJLySXzy3g6t81KmGyhgHQPOPUsgLMNft4EEeE`;
   const result = await fetch(url);
   console.log(url);
   const data = await result.json();
