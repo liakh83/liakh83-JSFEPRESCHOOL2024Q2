@@ -14,6 +14,13 @@
   justify-content: center;
 }
 
+.main {
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  flex-direction: column;
+}
+
 .container {
   display: flex;
   flex-wrap: wrap;
@@ -23,11 +30,12 @@
   align-items: center;
   background-color: blueviolet;
   gap: 10px;
-  margin: 10px;
+  margin: 10px 0 5px;
   border: 3px solid white;
   padding: 10px;
   perspective: 800px;
   z-index: 2;
+  border-radius: 5px;
 }
 
 .card-container {
@@ -35,7 +43,6 @@
   height: calc(25% - 10px);
   position: relative;
   display: flex;
-  color: bisque;
   justify-content: center;
   align-items: center;
   cursor: pointer;
@@ -43,9 +50,8 @@
   transition: transform 0.5s;
 }
 
-
 .card-flip {
-  transform:rotateY(180deg)
+  transform: rotateY(180deg);
 }
 
 .front-image,
@@ -60,5 +66,55 @@
 }
 
 .front-image {
-  transform: rotateY(180deg)
+  transform: rotateY(180deg);
+}
+
+.bottom-bar {
+  width: 30rem;
+  display: flex;
+  align-items: center;
+  justify-content:space-between;
+  background-color: aquamarine;
+  padding: 5px;
+  border: 3px solid white;
+  border-radius: 5px;
+}
+
+.sound-button {
+
+}
+
+.container-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  all:unset
+}
+
+.container-score span {
+  margin: 0 3px;
+}
+
+.score {
+  font-size: 20px;
+}
+
+.reset-button {
+  color: blanchedalmond;
+}
+
+.score-data {
+font-size: 20px;
+}
+
+.popup {
+  display: none;
+}
+
+.sound-button img {
+  width: 32px;
+  height: 32px;
 }

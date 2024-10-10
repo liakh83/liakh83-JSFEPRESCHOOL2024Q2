@@ -59,12 +59,9 @@ function resetCards() {
 
 (function shuffle() {
   let randomNumbers = Array.from({ length: 16 }, (_, i) => i);
-  console.log(randomNumbers)
-  randomNumbers.sort(() => Math.random() - 0.5);
-  console.log(randomNumbers)
-  cards.forEach((card, index) => {
+    randomNumbers.sort(() => Math.random() - 0.5);
+    cards.forEach((card, index) => {
     card.style.order = randomNumbers[index];
-    console.log(randomNumbers[index])
   });
 })();
 
