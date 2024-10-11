@@ -2,8 +2,41 @@ const cards = document.querySelectorAll(".card-container");
 let hasFlippedCard = false;
 let firstCard, secondCard;
 let lockCards = false;
+const audio = document.getElementById("song");
 
-// function flip card
+let isPlay = false;
+
+// play audio track
+function play() {
+  audio.play();
+  isPlay = true;
+}
+
+// stop play audio track
+function stopSound() {
+  audio.pause();
+  isPlay = false;
+}
+
+audio.addEventListener("ended", () => {
+audio.currentTime = 0;
+play();
+})
+
+const soundButton = document.querySelector(".sound-button");
+const volume = document.getElementById("volume");
+
+soundButton.addEventListener("click", (event) => {
+  if (!isPlay) {
+  volume.src = "./assets/volume/volume.png";
+  play();
+  } else {
+    volume.src = "./assets/volume/volumeX.png"
+    stopSound();
+  }
+});
+
+// flip card
 function flipCard() {
   if (lockCards) return;
   if (this === firstCard) return;
@@ -30,7 +63,7 @@ function checkForMatch() {
     unFlipCards();
   }
 }
-
+//
 function disableCards() {
   firstCard.removeEventListener("click", flipCard);
   secondCard.removeEventListener("click", flipCard);
@@ -59,8 +92,8 @@ function resetCards() {
 
 (function shuffle() {
   let randomNumbers = Array.from({ length: 16 }, (_, i) => i);
-    randomNumbers.sort(() => Math.random() - 0.5);
-    cards.forEach((card, index) => {
+  randomNumbers.sort(() => Math.random() - 0.5);
+  cards.forEach((card, index) => {
     card.style.order = randomNumbers[index];
   });
 })();

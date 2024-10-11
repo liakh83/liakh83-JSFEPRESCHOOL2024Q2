@@ -17,7 +17,7 @@
 .main {
   display: flex;
   align-items: center;
-  justify-content:center;
+  justify-content: center;
   flex-direction: column;
 }
 
@@ -73,15 +73,29 @@
   width: 30rem;
   display: flex;
   align-items: center;
-  justify-content:space-between;
+  justify-content: space-between;
   background-color: aquamarine;
-  padding: 5px;
+  padding: 10px;
   border: 3px solid white;
   border-radius: 5px;
 }
 
 .sound-button {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  justify-content: center;
+  cursor: pointer;
+  transform: scale(1);
+}
 
+.sound-button:hover {
+  transform: scale(0.95);
+  transition: transform 0.4s;
+}
+
+.sound-button img {
+  height: 100%;
 }
 
 .container-score {
@@ -91,30 +105,35 @@
 }
 
 button {
-  all:unset
+  all: unset;
 }
 
 .container-score span {
   margin: 0 3px;
 }
 
-.score {
-  font-size: 20px;
-}
-
-.reset-button {
-  color: blanchedalmond;
-}
-
+.score,
+.reset-button,
 .score-data {
-font-size: 20px;
+  font-size: 20px;
+  letter-spacing: 0.1rem;
+}
+
+.score-data,
+.reset-button {
+  background-color: aliceblue;
+  padding: 2px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transform: scale(1)
+}
+
+.score-data:hover,
+.reset-button:hover {
+  transform: scale(1.05);
 }
 
 .popup {
   display: none;
-}
-
-.sound-button img {
-  width: 32px;
-  height: 32px;
+  z-index: 100;
 }
