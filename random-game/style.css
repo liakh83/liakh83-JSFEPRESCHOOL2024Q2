@@ -1,0 +1,173 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-color: rgb(132, 122, 234);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 30rem;
+  height: 32rem;
+  justify-content: center;
+  align-items: center;
+  background-color: blueviolet;
+  gap: 10px;
+  margin: 10px 0 5px;
+  border: 3px solid white;
+  padding: 10px;
+  perspective: 800px;
+  z-index: 2;
+  border-radius: 5px;
+}
+
+.card-container {
+  width: calc(25% - 10px);
+  height: calc(25% - 10px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.card-flip {
+  transform: rotateY(180deg);
+}
+
+.front-image,
+.back-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+  padding: 5px;
+  border-radius: 3px;
+  backface-visibility: hidden;
+}
+
+.front-image {
+  transform: rotateY(180deg);
+}
+
+.bottom-bar {
+  width: 30rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: aquamarine;
+  padding: 10px;
+  border: 3px solid white;
+  border-radius: 5px;
+}
+
+.sound-button {
+  display: flex;
+  align-items: center;
+  width: 2rem;
+  height: 2rem;
+  justify-content: center;
+  cursor: pointer;
+  transform: scale(1);
+}
+
+.sound-button:hover {
+  transform: scale(0.95);
+  transition: transform 0.4s;
+}
+
+.sound-button img {
+  height: 100%;
+}
+
+.container-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  all: unset;
+}
+
+.container-score span {
+  margin: 0 3px;
+}
+
+.score,
+.reset-button,
+.score-data {
+  font-size: 20px;
+  letter-spacing: 0.1rem;
+}
+
+.score-data,
+.reset-button,
+.button-close {
+  background-color: aliceblue;
+  padding: 2px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transform: scale(1);
+}
+
+.score-data:hover,
+.reset-button:hover,
+.button-close:hover {
+  transform: scale(1.05);
+}
+
+.popup {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-text {
+ background-color: white;
+ text-align: center;
+ padding: 20px;
+ border-radius: 10px;
+}
+
+.text {
+  letter-spacing: 1.2px;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 20px;
+}
+
+.button-close {
+padding: 10px;
+}
+
+.none {
+  display: none;
+  z-index: 10;
+}
+
