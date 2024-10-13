@@ -1,9 +1,5 @@
-const cards = document.querySelectorAll(".card-container");
-let hasFlippedCard = false;
-let firstCard, secondCard;
-let lockCards = false;
+// SOUND FOR GAME
 const audio = document.getElementById("song");
-
 let isPlay = false;
 
 // play audio track
@@ -17,7 +13,7 @@ function stopSound() {
   audio.pause();
   isPlay = false;
 }
-
+// playing music in a circle
 audio.addEventListener("ended", () => {
 audio.currentTime = 0;
 play();
@@ -26,6 +22,7 @@ play();
 const soundButton = document.querySelector(".sound-button");
 const volume = document.getElementById("volume");
 
+// on or off sound and volume
 soundButton.addEventListener("click", (event) => {
   if (!isPlay) {
   volume.src = "./assets/volume/volume.png";
@@ -36,13 +33,29 @@ soundButton.addEventListener("click", (event) => {
   }
 });
 
-// flip card
+const gameScore = document.querySelector(".score");
+const cards = document.querySelectorAll(".card-container");
+let hasFlippedCard = false;
+let firstCard, secondCard;
+let lockCards = false;
+let score = 0;
+
+// Update score game
+function updateScore() {
+  score +=1;
+  gameScore.textContent = score;
+}
+
+
+// Flip card
 function flipCard() {
   if (lockCards) return;
   if (this === firstCard) return;
 
   this.classList.add("card-flip");
   this.style.pointerEvents = "none";
+
+  updateScore();
 
   if (!hasFlippedCard) {
     hasFlippedCard = true;
@@ -54,7 +67,7 @@ function flipCard() {
     checkForMatch();
   }
 }
-
+// 
 function checkForMatch() {
   if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
     disableCards();
@@ -85,17 +98,36 @@ function unFlipCards() {
   }, 1000);
 }
 
+// Reset state of game
 function resetCards() {
   [hasFlippedCard, lockCards] = [false, false];
   [firstCard, secondCard] = [null, null];
 }
 
-(function shuffle() {
+function shuffle() {
   let randomNumbers = Array.from({ length: 16 }, (_, i) => i);
   randomNumbers.sort(() => Math.random() - 0.5);
   cards.forEach((card, index) => {
     card.style.order = randomNumbers[index];
   });
-})();
+};
 
 cards.forEach((card) => card.addEventListener("click", flipCard));
+
+// Update game 
+const reset = document.querySelector(".reset-button");
+
+reset.addEventListener("click", () => {
+  alert(`твой счет:${score}`);
+cards.forEach((card) => {
+  card.classList.remove("card-flip");
+  card.style.pointerEvents = "auto";
+});
+
+resetCards();
+
+shuffle();
+
+score = 0;
+gameScore.textContent = score;
+});
