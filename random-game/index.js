@@ -119,29 +119,51 @@ const textReset = document.querySelector(".text-reset");
 const buttonClose = document.querySelector(".button-close");
 
 // Variables for local storage
-const showPopup = document.getElementById("popup-score")
+const showPopup = document.getElementById("popup-score");
 const listResults = document.querySelector(".list-results");
 const btnStorageClose = document.querySelector(".btn-storage-close");
 const btnShowStorage = document.querySelector(".score-data");
-let gameScores = [];
 
+// Save current score in local storage
+function saveScoreInLocalStorage(currentScore) {
+
+  let scores = JSON.parse(localStorage.getItem("gameScore")) || [];
+  scores.push(currentScore);
+  if (scores.length > 10) {
+    scores.shift();
+  }
+  localStorage.setItem("gameScore", JSON.stringify(scores))
+}
+// Create list and save score in local storage 
+btnShowStorage.addEventListener("click", () => {
+  let scores = JSON.parse(localStorage.getItem("gameScore")) || [];
+  console.log(scores)
+  listResults.innerHTML = "";
+
+  scores.forEach((score, index) => {
+    let listItem = document.createElement("ol");
+    listItem.classList = ("text");
+    listItem.textContent = `${index + 1}.Game score: ${score}`;
+    listResults.appendChild(listItem);
+  });
+
+  showPopup.classList.remove("none");
+});
 
 btnStorageClose.addEventListener("click", () => {
   showPopup.classList.add("none");
-})
-
-btnShowStorage.addEventListener("click", () => {
-  showPopup.classList.remove("none");
 });
 
 // Update game
 const reset = document.querySelector(".reset-button");
 
 reset.addEventListener("click", () => {
-  
   // Show pop-up with current score
   popupReset.classList.remove("none");
   textReset.textContent = `Your Score: ${score}`;
+
+  saveScoreInLocalStorage(score);
+
   cards.forEach((card) => {
     card.classList.remove("card-flip");
     card.style.pointerEvents = "auto";
