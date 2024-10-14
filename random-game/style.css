@@ -29,7 +29,7 @@
   height: 32rem;
   justify-content: center;
   align-items: center;
-  background-color: rgb(177, 124, 226);
+  background-color: rgb(164, 144, 183);
   gap: 10px;
   margin: 10px 0 5px;
   border: 3px solid white;
@@ -123,8 +123,9 @@ button {
 
 .score-data,
 .reset-button,
-.button-close {
-  background-color: aliceblue;
+.button-close,
+.btn-storage-close {
+  background-color: rgb(197, 210, 223);
   padding: 2px 5px;
   border-radius: 5px;
   cursor: pointer;
@@ -133,8 +134,14 @@ button {
 
 .score-data:hover,
 .reset-button:hover,
-.button-close:hover {
+.button-close:hover,
+.btn-storage-close:hover {
   transform: scale(1.05);
+  background-color: rgb(157, 173, 188);
+}
+
+.btn-storage-close {
+  margin-top: 10px;
 }
 
 .popup {
@@ -162,7 +169,7 @@ button {
   letter-spacing: 1.2px;
   font-size: 20px;
   font-weight: 500;
-  padding: 20px;
+  padding: 5px 20px;
 }
 
 .button-close {
@@ -178,7 +185,7 @@ button {
   justify-content: space-evenly;
   align-items: center;
   background-color: rgb(136, 176, 195);
-  width: 30rem; 
+  width: 30rem;
 }
 
 .contact-link,
