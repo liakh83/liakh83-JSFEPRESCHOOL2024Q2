@@ -209,7 +209,13 @@
         </section>
         <audio src="./assets/audio/emotional.mp3" id="song"></audio>
         <section class="bottom-bar">
-          <button class="sound-button"><img src="./assets/volume/volumeX.png" id="volume" alt="dynamic signs"></button>
+          <button class="sound-button">
+            <img
+              src="./assets/volume/volumeX.png"
+              id="volume"
+              alt="dynamic signs"
+            />
+          </button>
           <div class="container-score">
             <button class="score-data">Score</button>
             <span>:</span>
@@ -217,16 +223,40 @@
           </div>
           <button class="reset-button">Reset</button>
         </section>
-        <section id="popup-reset" class="popup ">
+        <section id="popup-reset" class="popup none">
           <div class="popup-text">
             <!-- <p class="text win">You Win</p> -->
-            <p class="text">Your score:0</p>
-            <button class="button-close" >Try again</button>
-            <!-- <div class="local-storage"></div> -->
+            <p class="text-reset">Your score:0</p>
+            <button class="button-close text">Try again</button>
+          </div>
+        </section>
+        <section id="popup-score" class="popup none">
+          <div class="local-storage">
+            <h2 class="text">Saved results</h2>
+            <ul class="list-results"></ul>
+            <button class="btn-storage-close text">Try again</button>
           </div>
         </section>
       </main>
-      <footer class="footer"></footer>
+      <footer class="footer-wrapper">
+        <div>
+          <p>
+            © 2024
+            <a href="https://github.com/liakh83" class="contact-link">liakh83</a>
+          </p>
+        </div>
+        <a
+          href="https://rs.school/courses/javascript-preschool-ru"
+          class="contact-link"
+        >
+          <img
+            src="./assets/logo/rsschool-logo.svg"
+            alt="rsschool-logo"
+            width="120"
+            height="45"
+          />
+        </a>
+      </footer>
     </div>
     <script src="./index.js" defer></script>
   </body>
