@@ -15,9 +15,9 @@ function stopSound() {
 }
 // playing music in a circle
 audio.addEventListener("ended", () => {
-audio.currentTime = 0;
-play();
-})
+  audio.currentTime = 0;
+  play();
+});
 
 const soundButton = document.querySelector(".sound-button");
 const volume = document.getElementById("volume");
@@ -25,10 +25,10 @@ const volume = document.getElementById("volume");
 // on or off sound and volume
 soundButton.addEventListener("click", (event) => {
   if (!isPlay) {
-  volume.src = "./assets/volume/volume.png";
-  play();
+    volume.src = "./assets/volume/volume.png";
+    play();
   } else {
-    volume.src = "./assets/volume/volumeX.png"
+    volume.src = "./assets/volume/volumeX.png";
     stopSound();
   }
 });
@@ -42,10 +42,9 @@ let score = 0;
 
 // Update score game
 function updateScore() {
-  score +=1;
+  score += 1;
   gameScore.textContent = score;
 }
-
 
 // Flip card
 function flipCard() {
@@ -67,7 +66,7 @@ function flipCard() {
     checkForMatch();
   }
 }
-// 
+//
 function checkForMatch() {
   if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
     disableCards();
@@ -110,24 +109,52 @@ function shuffle() {
   cards.forEach((card, index) => {
     card.style.order = randomNumbers[index];
   });
-};
+}
 
 cards.forEach((card) => card.addEventListener("click", flipCard));
 
-// Update game 
+// Variables for popup
+const popupReset = document.getElementById("popup-reset");
+const textReset = document.querySelector(".text-reset");
+const buttonClose = document.querySelector(".button-close");
+
+// Variables for local storage
+const showPopup = document.getElementById("popup-score")
+const listResults = document.querySelector(".list-results");
+const btnStorageClose = document.querySelector(".btn-storage-close");
+const btnShowStorage = document.querySelector(".score-data");
+let gameScores = [];
+
+
+btnStorageClose.addEventListener("click", () => {
+  showPopup.classList.add("none");
+})
+
+btnShowStorage.addEventListener("click", () => {
+  showPopup.classList.remove("none");
+});
+
+// Update game
 const reset = document.querySelector(".reset-button");
 
 reset.addEventListener("click", () => {
-  alert(`твой счет:${score}`);
-cards.forEach((card) => {
-  card.classList.remove("card-flip");
-  card.style.pointerEvents = "auto";
+  
+  // Show pop-up with current score
+  popupReset.classList.remove("none");
+  textReset.textContent = `Your Score: ${score}`;
+  cards.forEach((card) => {
+    card.classList.remove("card-flip");
+    card.style.pointerEvents = "auto";
+  });
+
+  resetCards();
+  shuffle();
+
+  score = 0;
+  gameScore.textContent = score;
 });
 
-resetCards();
-
-shuffle();
-
-score = 0;
-gameScore.textContent = score;
+// Close popup
+buttonClose.addEventListener("click", () => {
+  popupReset.classList.add("none");
 });
