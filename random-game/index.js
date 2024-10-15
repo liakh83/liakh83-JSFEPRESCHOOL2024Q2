@@ -158,6 +158,7 @@ btnStorageClose.addEventListener("click", () => {
 const reset = document.querySelector(".reset-button");
 
 reset.addEventListener("click", () => {
+  if (score === 0) return;
   // Show pop-up with current score
   popupReset.classList.remove("none");
   textReset.textContent = `Your Score: ${score}`;
@@ -167,6 +168,7 @@ reset.addEventListener("click", () => {
   cards.forEach((card) => {
     card.classList.remove("card-flip");
     card.style.pointerEvents = "auto";
+    card.addEventListener("click", flipCard);
   });
 
   resetCards();
